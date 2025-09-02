@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url(./0ab09927a3e9f81653edfab3297c8cbc.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            padding: 1rem;
+        }
+
+        .calculadora {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px;
+            width: 100%;
+            max-width: 500px;
+            padding: 2rem;
+            background: radial-gradient(circle, rgba(63, 94, 251, 1) 0%, rgba(252, 70, 107, 1) 100%);
+            border: none;
+            border-radius: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 2rem;
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+
+        .imc {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        input {
+            padding: 0.8rem;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        button {
+            padding: 0.8rem;
+            width: 100%;
+            border: none;
+            border-radius: 25px;
+            background-color: rgb(8, 67, 119);
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 0 12px rgb(0, 68, 255);
+            transition: all 400ms ease-in;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: rgb(99, 0, 145);
+            transform: scale(1.05);
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            button, input {
+                font-size: 0.9rem;
+                padding: 0.7rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .calculadora {
+                padding: 1.5rem;
+                border-radius: 20px;
+            }
+            h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculadora">
+        <h1 id="titulo">Calculadora de IMC</h1>
+
+        <div class="imc">
+            <input id="peso" type="number" placeholder="Peso (kg)">
+            <input id="altura" type="number" placeholder="Altura (m)">
+            <button onclick="calcularIMC()">Calcular</button>
+            <p id="resultado"></p>
+        </div>
+    </div>
+
+    <script>
+        function calcularIMC() {
+            let peso = document.getElementById("peso").value
+            let altura = document.getElementById("altura").value
+
+            if (peso <= 0 || altura <= 0 || peso === "" || altura === "") {
+                document.getElementById("resultado").innerText = "Digite valores válidos!"
+                return
+            }
+
+            let imc = peso / (altura * altura)
+            let mensagem = ""
+
+            if (imc < 18.5) {
+                mensagem = "Abaixo do peso"
+                
+            } else if (imc <= 24.9) {
+                mensagem = "Peso normal"
+                
+            } else {
+                mensagem = "Acima do peso"
+                
+            }
+
+            document.getElementById("resultado").innerText =
+                "Seu IMC é " + imc.toFixed(2) + " (" + mensagem + ")"
+        }
+    </script>
+</body>
+</html>
